@@ -31,7 +31,7 @@ npm run build
 - 독자용 목차는 `content/reader-navigation.json`에서 편집합니다. 읽을 노트에는 대표 주제 한 곳을 지정하고, 각 주제의 첫 세 편을 홈에 먼저 표시합니다. 홈을 갱신할 때는 `npm run generate:reader-nav`를 실행합니다.
 - 원본 만다라트 지도와 기존 문서 URL은 주제 목차와 독립적으로 관리합니다. 지도는 `npm run generate:mandalart-nav`로 갱신합니다.
 - 노트 내부 목차는 본문 헤딩에서 생성합니다. `##`에는 독자가 찾는 큰 주제를, `###`에는 해당 주제의 세부 항목을 둡니다. 더 깊은 헤딩은 본문에서 읽을 수 있습니다. 기존 제목을 바꿀 때는 헤딩 끝의 `[#기존-id]`로 기존 링크를 보존합니다.
-- 대응 노트를 편집하기 전에 KL의 원문과 현재 위키 문서를 읽습니다. 원문 구조와 문장을 보존하고, 여러 근거를 엮은 글은 `content/docs/outputs/`의 종합 문서로 둡니다. 원본·검토·운영 이력은 KL의 `source/`, `ingest/`, `logs/`에서 확인합니다.
+- 대응 노트를 편집하기 전에 KL의 원문과 현재 위키 문서를 읽습니다. **새 위키 문서를 만들지 않으며**, 여러 자료의 비교·종합도 `content/docs/outputs/`의 기존 페이지 안에서 주제 경계를 유지하며 보강합니다. 맞는 기존 페이지가 없으면 KL에 사유를 남깁니다. 편집 범위는 [KL 운영 규칙](https://github.com/shdkej/knowledge-lab/blob/main/schema/agent-rules.md), 수집·상태·컴파일 조건은 [ingest 정책](https://github.com/shdkej/knowledge-lab/blob/main/ingest/POLICY.md)이 정본입니다. 원본·검토·운영 이력은 KL의 `source/`, `ingest/`, `logs/`에서 확인합니다.
 
 ## 데이터와 의존성
 
