@@ -141,7 +141,7 @@ DB는 MySQL, MSSQL, PostgreSQL 중에서 PostgreSQL을 골랐다.
 - 데이터가 보존되는가?
 - 다른 컴퓨터로 옮길 수 있는가?
 
-이 흐름은 [Deep Knowledge/Container](/docs/outputs/deep-knowledge/container)의 `개발은 볼륨, 배포는 이미지` 감각과 직접 연결된다. 여기서는 그 일반론이 실제 ERP 사례 안에서 먼저 몸으로 등장한다.
+이 흐름은 [Container](/docs/outputs/deep-knowledge/container)의 `개발은 볼륨, 배포는 이미지` 감각과 직접 연결된다. 여기서는 그 일반론이 실제 ERP 사례 안에서 먼저 몸으로 등장한다.
 
 ### 상태 소유권 지도로 다시 읽기
 원문이 흥미로운 이유는 `파일 다섯 개로 ERP 서버를 구동한다`는 결론이 단순한 파일 목록이 아니라, 서비스 상태를 어디에 고정할지 나눈 작은 소유권 지도처럼 보인다는 점이다.
@@ -217,7 +217,7 @@ DB는 MySQL, MSSQL, PostgreSQL 중에서 PostgreSQL을 골랐다.
 그래서 이 노드는 특정 ERP 제품 메모라기보다, **업무 시스템을 처음 서비스화할 때 생기는 운영 설계 감각의 사례 노드**로 읽는 편이 더 정확하다.
 
 ### 인접 노드와의 연결
-- [Deep Knowledge/Container](/docs/outputs/deep-knowledge/container): 컨테이너 격리, 이미지, 볼륨, Dockerfile, 쿠버네티스로 이어지는 일반 원리가 이 사례의 배경이 된다.
+- [Container](/docs/outputs/deep-knowledge/container): 컨테이너 격리, 이미지, 볼륨, Dockerfile, 쿠버네티스로 이어지는 일반 원리가 이 사례의 배경이 된다.
 - [Meta/Troubleshooting](/docs/outputs/Meta/Troubleshooting): 컨테이너 안 직접 수정 후 재실행에서 상태가 사라지는 경험은 전형적인 상태 확인-수정-재검증 루프 사례다.
 - [Fundamental/Infra](/docs/outputs/Fundamental/Infra): ERP 서버를 실제 업무 시스템으로 다루면서 데이터 저장, 외부 진입, 감시 구성이 인프라 판단으로 확장된다.
 - [Deep Knowledge/Monitoring](/docs/outputs/deep-knowledge/monitoring): Nagios를 붙이는 짧은 메모는 서비스가 동작하는지 지속적으로 보려는 운영 감각의 시작점이다.

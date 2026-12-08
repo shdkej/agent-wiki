@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedFrom": "shdkej/shdkej.github.io content — 문서체계 2.0",
-  "sourceRevision": "838b67d440e143db55ba19519a7de0c26fb0b93d",
+  "sourceRevision": "87409add336e67311a8c97296864e0d4ca79a3ec",
   "axes": [
     {
       "label": "Fundamental",
@@ -41,7 +41,8 @@
             "Fundamental/Infra",
             "deep-knowledge/devops",
             "deep-knowledge/operation",
-            "Meta/My_space"
+            "Meta/My_space",
+            "deep-knowledge/container"
           ]
         },
         {
@@ -84,9 +85,9 @@
           ]
         },
         {
-          "source": "Container",
+          "source": "Creator",
           "targets": [
-            "deep-knowledge/container"
+            "Integration/Creator"
           ]
         },
         {
@@ -130,12 +131,6 @@
           "targets": [
             "Meta/Collection",
             "Meta/Fail_experience"
-          ]
-        },
-        {
-          "source": "Creator",
-          "targets": [
-            "Integration/Creator"
           ]
         },
         {
