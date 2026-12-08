@@ -1,133 +1,392 @@
 {
-  "schemaVersion": 1,
-  "generatedFrom": "source/shdkej-content core Mandalart axes",
+  "schemaVersion": 2,
+  "generatedFrom": "shdkej/shdkej.github.io content — 문서체계 2.0",
+  "sourceRevision": "d2410d72b0d1a3e99fcac47b7866cb5dcba5bd35",
   "axes": [
     {
       "label": "Fundamental",
       "sourceDir": "Fundamental",
-      "mappedDir": "Fundamental",
       "hub": "fundamental",
       "nodes": [
-        "Architecture",
-        "Coding",
-        "Computer_Architecture",
-        "Data_Structure",
-        "Infra",
-        "Math",
-        "Network",
-        "Software"
+        {
+          "source": "Architecture",
+          "targets": [
+            "Fundamental/Architecture",
+            "Meta/About_Architecture"
+          ]
+        },
+        {
+          "source": "Coding",
+          "targets": [
+            "Fundamental/Coding",
+            "Meta/About_Development"
+          ]
+        },
+        {
+          "source": "Computer_Science",
+          "targets": [
+            "Fundamental/Computer_Architecture"
+          ]
+        },
+        {
+          "source": "Data",
+          "targets": [
+            "Fundamental/Data_Structure",
+            "deep-knowledge/data"
+          ]
+        },
+        {
+          "source": "Infra",
+          "targets": [
+            "Fundamental/Infra",
+            "deep-knowledge/devops",
+            "deep-knowledge/operation",
+            "Meta/My_space"
+          ]
+        },
+        {
+          "source": "Math",
+          "targets": [
+            "Fundamental/Math"
+          ]
+        },
+        {
+          "source": "Network",
+          "targets": [
+            "Fundamental/Network"
+          ]
+        },
+        {
+          "source": "Software",
+          "targets": [
+            "Fundamental/Software",
+            "deep-knowledge/web"
+          ]
+        }
       ]
     },
     {
       "label": "Deep Knowledge",
       "sourceDir": "Deep Knowledge",
-      "mappedDir": "deep-knowledge",
       "hub": "deep-knowledge",
       "nodes": [
-        "AI",
-        "Container",
-        "Data",
-        "Devops",
-        "Monitoring",
-        "Operation",
-        "Product",
-        "Web"
+        {
+          "source": "AI",
+          "targets": [
+            "deep-knowledge/ai",
+            "Meta/AGENTS"
+          ]
+        },
+        {
+          "source": "Business",
+          "targets": [
+            "Integration/Business"
+          ]
+        },
+        {
+          "source": "Container",
+          "targets": [
+            "deep-knowledge/container"
+          ]
+        },
+        {
+          "source": "Design",
+          "targets": [
+            "Integration/Design"
+          ]
+        },
+        {
+          "source": "Marketing",
+          "targets": [
+            "Integration/Marketing",
+            "Meta/BRANDING"
+          ]
+        },
+        {
+          "source": "Monitoring",
+          "targets": [
+            "deep-knowledge/monitoring"
+          ]
+        },
+        {
+          "source": "Product",
+          "targets": [
+            "deep-knowledge/product"
+          ]
+        },
+        {
+          "source": "Relationship",
+          "targets": []
+        }
       ]
     },
     {
       "label": "Integration",
       "sourceDir": "Integration",
-      "mappedDir": "Integration",
       "hub": "integration",
       "nodes": [
-        "Business",
-        "Creator",
-        "Design",
-        "Economics",
-        "Exploration",
-        "Marketing",
-        "Tool",
-        "Work"
+        {
+          "source": "Collection",
+          "targets": [
+            "Meta/Collection",
+            "Meta/Fail_experience"
+          ]
+        },
+        {
+          "source": "Creator",
+          "targets": [
+            "Integration/Creator"
+          ]
+        },
+        {
+          "source": "Economics",
+          "targets": [
+            "Integration/Economics"
+          ]
+        },
+        {
+          "source": "Exploration",
+          "targets": [
+            "Integration/Exploration"
+          ]
+        },
+        {
+          "source": "Investment",
+          "targets": []
+        },
+        {
+          "source": "Tool",
+          "targets": [
+            "Integration/Tool"
+          ]
+        },
+        {
+          "source": "Work",
+          "targets": [
+            "Integration/Work"
+          ]
+        }
       ]
     },
     {
       "label": "Communication",
       "sourceDir": "Communication",
-      "mappedDir": "Communication",
       "hub": "communication",
       "nodes": [
-        "Blogging",
-        "Document",
-        "Feedback",
-        "Foreign_language",
-        "Logical_Thinking",
-        "Open_Source",
-        "Talk",
-        "Teamwork"
+        {
+          "source": "Blogging",
+          "targets": [
+            "Communication/Blogging"
+          ]
+        },
+        {
+          "source": "Document",
+          "targets": [
+            "Communication/Document"
+          ]
+        },
+        {
+          "source": "Feedback",
+          "targets": [
+            "Communication/Feedback"
+          ]
+        },
+        {
+          "source": "Foreign_language",
+          "targets": [
+            "Communication/Foreign_language"
+          ]
+        },
+        {
+          "source": "Logical_Thinking",
+          "targets": [
+            "Communication/Logical_Thinking"
+          ]
+        },
+        {
+          "source": "Open_Source",
+          "targets": [
+            "Communication/Open_Source"
+          ]
+        },
+        {
+          "source": "Talk",
+          "targets": [
+            "Communication/Talk"
+          ]
+        },
+        {
+          "source": "Teamwork",
+          "targets": [
+            "Communication/Teamwork"
+          ]
+        }
       ]
     },
     {
       "label": "Health",
       "sourceDir": "Health",
-      "mappedDir": "Health",
       "hub": "health",
       "nodes": [
-        "Curiosity",
-        "Decision",
-        "Food",
-        "Investment",
-        "Music",
-        "Physical",
-        "Routine"
+        {
+          "source": "Curiosity",
+          "targets": [
+            "Health/Curiosity"
+          ]
+        },
+        {
+          "source": "Decision",
+          "targets": [
+            "Health/Decision"
+          ]
+        },
+        {
+          "source": "Food",
+          "targets": [
+            "Health/Food"
+          ]
+        },
+        {
+          "source": "Investment",
+          "targets": [
+            "Health/Investment"
+          ]
+        },
+        {
+          "source": "Music",
+          "targets": [
+            "Health/Music"
+          ]
+        },
+        {
+          "source": "Physical",
+          "targets": [
+            "Health/Physical"
+          ]
+        },
+        {
+          "source": "Routine",
+          "targets": [
+            "Health/Routine"
+          ]
+        },
+        {
+          "source": "Troubleshooting",
+          "targets": [
+            "Meta/Troubleshooting"
+          ]
+        }
       ]
     },
     {
       "label": "Human",
       "sourceDir": "Human",
-      "mappedDir": "Human",
       "hub": "human",
       "nodes": [
-        "Balance",
-        "Evolve",
-        "Future",
-        "Love",
-        "Principle",
-        "Readability",
-        "Reality",
-        "Standard"
+        {
+          "source": "Balance",
+          "targets": [
+            "Human/Balance"
+          ]
+        },
+        {
+          "source": "Evolve",
+          "targets": [
+            "Human/Evolve"
+          ]
+        },
+        {
+          "source": "Future",
+          "targets": [
+            "Human/Future"
+          ]
+        },
+        {
+          "source": "Love",
+          "targets": [
+            "Human/Love"
+          ]
+        },
+        {
+          "source": "Principle",
+          "targets": [
+            "Human/Principle"
+          ]
+        },
+        {
+          "source": "Readability",
+          "targets": [
+            "Human/Readability"
+          ]
+        },
+        {
+          "source": "Reality",
+          "targets": [
+            "Human/Reality"
+          ]
+        },
+        {
+          "source": "Standard",
+          "targets": [
+            "Human/Standard"
+          ]
+        }
       ]
     },
     {
       "label": "Idea",
       "sourceDir": "Idea",
-      "mappedDir": "Idea",
       "hub": "idea",
       "nodes": [
-        "Article",
-        "History",
-        "Information",
-        "Journal",
-        "Movie",
-        "Reading",
-        "Travel"
+        {
+          "source": "Article",
+          "targets": [
+            "Idea/Article"
+          ]
+        },
+        {
+          "source": "History",
+          "targets": [
+            "Idea/History"
+          ]
+        },
+        {
+          "source": "Information",
+          "targets": [
+            "Idea/Information"
+          ]
+        },
+        {
+          "source": "Journal",
+          "targets": [
+            "Idea/Journal"
+          ]
+        },
+        {
+          "source": "Movie",
+          "targets": [
+            "Idea/Movie"
+          ]
+        },
+        {
+          "source": "Reading",
+          "targets": [
+            "Idea/Reading"
+          ]
+        },
+        {
+          "source": "Travel",
+          "targets": [
+            "Idea/Travel"
+          ]
+        }
       ]
-    },
+    }
+  ],
+  "legacy": [
     {
-      "label": "Meta",
-      "sourceDir": "Meta",
-      "mappedDir": "Meta",
-      "hub": "meta",
-      "nodes": [
-        "About_Architecture",
-        "About_Development",
-        "AGENTS",
-        "BRANDING",
-        "Collection",
-        "Developer",
-        "Fail_experience",
-        "My_space",
-        "Troubleshooting"
-      ]
+      "target": "Meta/Developer",
+      "reason": "2.0에서 원본 삭제; 이전 검토 내용과 출처 보존"
     }
   ]
 }

@@ -13,6 +13,9 @@
     "verify:log": "node scripts/verify_log_gate.mjs",
     "generate:mandalart-nav": "node scripts/mandalart_navigation.mjs generate",
     "verify:mandalart-nav": "node scripts/mandalart_navigation.mjs verify",
+    "generate:source-nav": "node scripts/mandalart_navigation.mjs generate",
+    "verify:source-nav": "node scripts/mandalart_navigation.mjs verify",
+    "test:source-nav": "node --test scripts/mandalart_navigation.test.mjs",
     "generate:reader-nav": "node scripts/reader_navigation.mjs generate",
     "verify:reader-nav": "node scripts/reader_navigation.mjs verify"
   },
