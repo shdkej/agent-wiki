@@ -131,6 +131,53 @@ function documents(data) {
   ]);
 }
 
+function verifyCategories(data) {
+  const categories = new Set([...data.axes.map((axis) => axis.hub), 'meta', 'legacy']);
+  const expected = data.axes.flatMap((axis) => axis.nodes.flatMap((node) =>
+    node.targets.map((target) => ({ target, tag: axis.hub, label: `\`${axis.label} / ${node.source}\`` }))));
+  expected.push(...data.legacy.map(({ target }) => ({ target, tag: 'legacy', label: '이전 원본 보관' })));
+  const tagsIn = (text) => {
+    const frontmatter = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? '';
+    return (/^tags:\s*\[([^\]]*)\]/m.exec(frontmatter)?.[1] ?? '')
+      .split(',').map((tag) => tag.trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  };
+  const errors = [];
+  for (const { target, tag, label } of expected) {
+    const text = fs.readFileSync(path.join(data.mappedRoot, `${target}.mdx`), 'utf8');
+    const labels = [...text.matchAll(/^- 원본 분류:\s*(.+)$/gm)].map((match) => match[1].trim());
+    const categoryTags = tagsIn(text).filter((value) => categories.has(value));
+    if (labels.length !== 1 || labels[0] !== label || categoryTags.length !== 1 || categoryTags[0] !== tag) {
+      errors.push(`category ${target}: expected ${label}, tag=${tag}`);
+    }
+  }
+  const files = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    return entry.isDirectory() ? files(full) : entry.name.endsWith('.mdx') ? [full] : [];
+  });
+  for (const file of files(data.mappedRoot)) {
+    const text = fs.readFileSync(file, 'utf8');
+    const name = path.relative(data.mappedRoot, file);
+    if (tagsIn(text).includes('meta')) errors.push(`category ${name}: retired meta tag`);
+    text.split('\n').forEach((raw, index) => {
+      const line = raw.replaceAll('`', '');
+      const oneToOne = /(?<!\d)1:1(?!\d)\s*(?:로\s*)?(?:대응|매핑|확인)/.test(line);
+      // Check managed source-mapping boilerplate and explicit present-tense claims.
+      // Ordinary prose may discuss dated history, image correspondence or a correction.
+      const managedMapping = /^- (?:역할|성격|상태|1:1 확인):/.test(line)
+        && /원본|만다라트|카테고리/.test(line) && oneToOne;
+      const claims = line.matchAll(/(?:현재(?:는|의|도)?|이 (?:노드|페이지|문서)(?:는|의|가))\s*([^.!?]{0,24}?)(8\s*[x×]\s*8\s*만다라트|8개(?:의)?\s*축|Meta\s*(?:축|폴더|아래))([^.!?]*)/gi);
+      const currentObsolete = [...claims].some(([, before, , after]) => {
+        const past = /과거|당시|이전|\d{4}년/.test(before)
+          || /^(?:은|는|이|가|을|를)?\s*(?:이었|였)/.test(after);
+        const correction = /^(?:은|는|이|가)?\s*(?:아니|아닌)/.test(after);
+        return !past && !correction;
+      });
+      if (managedMapping || currentObsolete) errors.push(`taxonomy ${name}:${index + 1}: outdated source classification`);
+    });
+  }
+  if (errors.length) throw new Error(`Note category verification failed:\n${errors.join('\n')}`);
+}
+
 export function generate(options = {}) {
   const data = inventory(options);
   if (!data.sourceRoot || !fs.existsSync(data.sourceRoot)) throw new Error('Cannot generate without source inventory');
@@ -141,6 +188,7 @@ export function generate(options = {}) {
 
 export function verify(options = {}) {
   const data = inventory(options);
+  verifyCategories(data);
   for (const [name, text] of documents(data)) {
     if (fs.readFileSync(path.join(data.mappedRoot, name), 'utf8') !== text) {
       throw new Error(`${name} is stale; run npm run generate:source-nav`);

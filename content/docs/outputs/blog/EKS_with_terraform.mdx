@@ -6,7 +6,6 @@ title: "EKS_with_terraform"
 
 - 원본: `source/shdkej-content/blog/EKS_with_terraform.md`
 - 상태: 안정 디벨롭
-- 역할: 원본 만다라트 노드와 1:1 대응하는 관리 노트
 
 ## Terraform으로 EKS를 만드는 목표 [#핵심-요약]
 이 노드는 EKS를 이론적으로 설명하려는 문서가 아니라, **Terraform으로 EKS를 직접 올려 보면서 쿠버네티스 관리형 서비스가 실제로 무엇을 대신해 주고 무엇은 여전히 사용자가 챙겨야 하는지 확인하는 실험 기록**이다. 핵심은 `managed Kubernetes`라는 말에 기대기보다, 클러스터, VPC, 서브넷, IAM, 노드 그룹, kubeconfig, HPA, Cluster Autoscaler까지 하나씩 손으로 만져 보며 경계를 확인하는 데 있다.

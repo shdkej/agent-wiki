@@ -17,9 +17,9 @@ function fixture(t) {
   };
   write('source/Fundamental/Data.md');
   write('source/Deep Knowledge/Relationship.md');
-  write('wiki/content/docs/outputs/Fundamental/Data_Structure.mdx');
-  write('wiki/content/docs/outputs/deep-knowledge/data.mdx');
-  write('wiki/content/docs/outputs/Meta/Developer.mdx');
+  write('wiki/content/docs/outputs/Fundamental/Data_Structure.mdx', '---\ntags: [fundamental]\n---\n- 원본 분류: `Fundamental / Data`\n');
+  write('wiki/content/docs/outputs/deep-knowledge/data.mdx', '---\ntags: [fundamental, data]\n---\n- 원본 분류: `Fundamental / Data`\n');
+  write('wiki/content/docs/outputs/Meta/Developer.mdx', '---\ntags: [legacy, developer]\n---\n- 원본 분류: 이전 원본 보관\n');
   write('wiki/content/docs/index.mdx', '[[outputs/source-category-map]]');
   const manifest = {
     schemaVersion: 2,
@@ -82,4 +82,58 @@ test('duplicate source mapping and path traversal cannot be generated', (t) => {
   f.manifest.axes[0].nodes[0].targets = ['../outside'];
   f.save();
   assert.throws(() => generate(f), /Invalid/);
+});
+
+test('category and tag follow the source map, not the retained Wiki directory', (t) => {
+  const f = fixture(t);
+  generate(f);
+  f.write('wiki/content/docs/outputs/deep-knowledge/data.mdx', '---\ntags: [deep-knowledge, data]\n---\n- 원본 분류: `Deep Knowledge / Data`\n');
+  assert.throws(() => verify(f), /category.*deep-knowledge\/data/s);
+});
+
+test('a missing category label or an additional retired category tag fails', (t) => {
+  const f = fixture(t);
+  generate(f);
+  f.write('wiki/content/docs/outputs/deep-knowledge/data.mdx', '---\ntags: [fundamental, meta]\n---\n- 원본 분류: `Fundamental / Data`\n');
+  assert.throws(() => verify(f), /category/);
+  f.write('wiki/content/docs/outputs/deep-knowledge/data.mdx', '---\ntags: [fundamental]\n---\n');
+  assert.throws(() => verify(f), /category/);
+});
+
+test('stale body taxonomy is rejected, including outside the core note folders', (t) => {
+  const f = fixture(t);
+  generate(f);
+  f.write('wiki/content/docs/outputs/blog/note.mdx', '이 노드는 8x8 만다라트 안의 칸이다.\n');
+  assert.throws(() => verify(f), /taxonomy.*blog\/note/s);
+  f.write('wiki/content/docs/outputs/blog/note.mdx', '- 역할: 원본 노드와 1:1 대응하는 관리 노트\n');
+  assert.throws(() => verify(f), /taxonomy/);
+  f.write('wiki/content/docs/outputs/blog/note.mdx', '이 페이지는 `Meta` 폴더 안에 놓여 있다.\n');
+  assert.throws(() => verify(f), /taxonomy/);
+});
+
+test('historical context and ordinary one-to-one conversation are not taxonomy errors', (t) => {
+  const f = fixture(t);
+  generate(f);
+  f.write('wiki/content/docs/outputs/blog/note.mdx', '과거에는 8x8 만다라트로 정리했다.\n과거에는 8개 축을 썼고 현재는 7개다.\n2.0에서 Meta 축은 다른 주제로 통합되었다.\n원본의 대화 기록은 1:1 채팅에서 남겼다.\n함수의 입력과 출력이 1:1 대응한다.\n원본 환경의 포트포워딩: ssh -N -L 18789:127.0.0.1:18789 host\n');
+  verify(f);
+});
+
+test('a historical introduction cannot hide an explicit obsolete current claim', (t) => {
+  const f = fixture(t);
+  generate(f);
+  f.write('wiki/content/docs/outputs/blog/note.mdx', '과거에는 원본을 바꿨다. 현재는 8개 축을 쓴다.\n');
+  assert.throws(() => verify(f), /taxonomy/);
+});
+
+test('dated history, image correspondence and a correction of old taxonomy remain valid', (t) => {
+  const f = fixture(t);
+  generate(f);
+  for (const sentence of [
+    '2026년 9월에는 8개 축을 사용했다.',
+    '원본 이미지의 픽셀과 출력 픽셀이 1:1 대응한다.',
+    '현재는 8개 축이 아니라 7개 축을 사용한다.',
+  ]) {
+    f.write('wiki/content/docs/outputs/blog/note.mdx', sentence + '\n');
+    assert.doesNotThrow(() => verify(f), sentence);
+  }
 });
