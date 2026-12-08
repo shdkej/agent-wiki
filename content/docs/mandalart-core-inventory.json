@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedFrom": "shdkej/shdkej.github.io content — 문서체계 2.0",
-  "sourceRevision": "d2410d72b0d1a3e99fcac47b7866cb5dcba5bd35",
+  "sourceRevision": "838b67d440e143db55ba19519a7de0c26fb0b93d",
   "axes": [
     {
       "label": "Fundamental",
@@ -152,7 +152,9 @@
         },
         {
           "source": "Investment",
-          "targets": []
+          "targets": [
+            "Health/Investment"
+          ]
         },
         {
           "source": "Tool",
@@ -244,12 +246,6 @@
           "source": "Food",
           "targets": [
             "Health/Food"
-          ]
-        },
-        {
-          "source": "Investment",
-          "targets": [
-            "Health/Investment"
           ]
         },
         {
