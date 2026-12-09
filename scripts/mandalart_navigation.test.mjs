@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
@@ -136,4 +137,28 @@ test('dated history, image correspondence and a correction of old taxonomy remai
     f.write('wiki/content/docs/outputs/blog/note.mdx', sentence + '\n');
     assert.doesNotThrow(() => verify(f), sentence);
   }
+});
+
+test('only a receipted pending source with the exact ingest blob can wait for mapping', (t) => {
+  const f = fixture(t);
+  const priorRoot = f.sourceRoot;
+  const klRoot = path.join(path.dirname(priorRoot), 'kl');
+  f.sourceRoot = path.join(klRoot, 'source/shdkej-content');
+  fs.mkdirSync(path.dirname(f.sourceRoot), { recursive: true });
+  fs.renameSync(priorRoot, f.sourceRoot);
+  generate(f);
+  const note = 'Fundamental/New.md';
+  const data = 'draft';
+  const oid = createHash('sha1').update('blob 5\0' + data).digest('hex');
+  f.write('kl/source/shdkej-content/' + note, data);
+  f.write('kl/schema/shdkej-content-sync.json', JSON.stringify({ pending_wiki_mapping: [note] }));
+  const row = { path: 'source/shdkej-content/' + note, source_oid: oid, status: 'queued' };
+  const ledger = r => f.write('kl/ingest/manifest.jsonl', JSON.stringify(r) + '\n');
+  ledger(row);
+  assert.deepEqual(verify(f).pending, ['Fundamental/New']);
+  ledger({ ...row, status: 'selected' });
+  assert.throws(() => verify(f), /source inventory/);
+  ledger(row);
+  f.write('kl/source/shdkej-content/' + note, 'changed');
+  assert.throws(() => verify(f), /source inventory/);
 });

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +38,27 @@ function coreFiles(root, extension) {
     .flatMap((entry) => namesIn(path.join(root, entry.name), extension).map((name) => `${entry.name}/${name}`));
 }
 
+// Newly collected originals await an explicit mapping. A local receipt alone
+// cannot exempt an unregistered file: the ingest ledger must attest its bytes.
+function pendingMappings(root, candidates) {
+  if (!candidates.length || path.basename(root) !== 'shdkej-content') return [];
+  const kl = path.resolve(root, '../..');
+  const receipt = path.join(kl, 'schema/shdkej-content-sync.json');
+  const ledger = path.join(kl, 'ingest/manifest.jsonl');
+  if (!fs.existsSync(receipt) || !fs.existsSync(ledger)) return [];
+  const pending = new Set(JSON.parse(fs.readFileSync(receipt, 'utf8')).pending_wiki_mapping ?? []);
+  const records = new Map(fs.readFileSync(ledger, 'utf8').split(/\r?\n/).filter(Boolean)
+    .map(line => { const row = JSON.parse(line); return [row.path, row]; }));
+  return candidates.filter(name => {
+    const file = name + '.md';
+    const row = records.get('source/shdkej-content/' + file);
+    if (!pending.has(file) || !row || !['queued', 'reviewed', 'rejected'].includes(row.status)) return false;
+    const bytes = fs.readFileSync(path.join(root, file));
+    const oid = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
+    return oid === row.source_oid;
+  });
+}
+
 export function inventory(options = {}) {
   const loc = locations(options);
   const manifest = JSON.parse(fs.readFileSync(loc.manifestPath, 'utf8'));
@@ -73,13 +95,16 @@ export function inventory(options = {}) {
   }
   const unaccounted = coreFiles(loc.mappedRoot, '.mdx').filter((name) => !targets.has(name));
   if (unaccounted.length) throw new Error(`unaccounted compiled pages: ${unaccounted.join(', ')}`);
+  let pending = [];
   if (loc.sourceRoot && fs.existsSync(loc.sourceRoot)) {
     const actual = new Set(coreFiles(loc.sourceRoot, '.md'));
     const missing = [...sources].filter((name) => !actual.has(name));
     const extra = [...actual].filter((name) => !sources.has(name));
-    if (missing.length || extra.length) throw new Error(`source inventory mismatch: missing=[${missing}], unregistered=[${extra}]`);
+    pending = pendingMappings(loc.sourceRoot, extra);
+    const unknown = extra.filter(name => !pending.includes(name));
+    if (missing.length || unknown.length) throw new Error(`source inventory mismatch: missing=[${missing}], unregistered=[${unknown}]`);
   }
-  return { ...loc, ...manifest, sourceCount: sources.size, targetCount: targets.size };
+  return { ...loc, ...manifest, pending, sourceCount: sources.size, targetCount: targets.size };
 }
 
 function mapDocument(data) {
@@ -205,7 +230,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     const data = command === 'generate' ? generate() : command === 'verify' ? verify() : null;
     if (!data) throw new Error('Usage: node scripts/mandalart_navigation.mjs <generate|verify>');
     const sourceStatus = data.sourceRoot && fs.existsSync(data.sourceRoot) ? 'raw sources verified' : 'standalone: raw sources unavailable';
-    console.log(`Note 2.0 navigation ${command} passed: ${data.axes.length} axes, ${data.sourceCount} source nodes, ${data.targetCount} existing pages; ${sourceStatus}.`);
+    console.log(`Note 2.0 navigation ${command} passed: ${data.axes.length} axes, ${data.sourceCount} source nodes, ${data.targetCount} existing pages, ${data.pending.length} pending mappings; ${sourceStatus}.`);
   } catch (error) {
     console.error(error instanceof Error ? error.message : error);
     process.exitCode = 1;
