@@ -85,12 +85,6 @@
           ]
         },
         {
-          "source": "Creator",
-          "targets": [
-            "Integration/Creator"
-          ]
-        },
-        {
           "source": "Design",
           "targets": [
             "Integration/Design"
@@ -131,6 +125,12 @@
           "targets": [
             "Meta/Collection",
             "Meta/Fail_experience"
+          ]
+        },
+        {
+          "source": "Creator",
+          "targets": [
+            "Integration/Creator"
           ]
         },
         {
