@@ -56,6 +56,13 @@ test('missing raw source blocks verification even when the old Wiki page survive
   assert.throws(() => verify(f), /source inventory/);
 });
 
+test('a source moved to another axis still fails closed and names the move', (t) => {
+  const f = fixture(t);
+  generate(f);
+  fs.renameSync(path.join(f.sourceRoot, 'Deep Knowledge/Relationship.md'), path.join(f.sourceRoot, 'Fundamental/Relationship.md'));
+  assert.throws(() => verify(f), /source inventory mismatch: .*moved=\[Deep Knowledge\/Relationship -> Fundamental\/Relationship\]/);
+});
+
 test('unregistered raw axis and unaccounted compiled page fail closed', (t) => {
   const f = fixture(t);
   f.write('source/New Topic/Note.md');

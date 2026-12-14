@@ -102,7 +102,15 @@ export function inventory(options = {}) {
     const extra = [...actual].filter((name) => !sources.has(name));
     pending = pendingMappings(loc.sourceRoot, extra);
     const unknown = extra.filter(name => !pending.includes(name));
-    if (missing.length || unknown.length) throw new Error(`source inventory mismatch: missing=[${missing}], unregistered=[${unknown}]`);
+    if (missing.length || unknown.length) {
+      const base = (name) => name.split('/').pop();
+      const moved = missing.flatMap((from) => {
+        const to = unknown.filter((name) => base(name) === base(from));
+        return to.length === 1 ? [`${from} -> ${to[0]}`] : [];
+      });
+      const hint = moved.length ? `; moved=[${moved}] (move the inventory node to the new axis, then run generate:source-nav)` : '';
+      throw new Error(`source inventory mismatch: missing=[${missing}], unregistered=[${unknown}]${hint}`);
+    }
   }
   return { ...loc, ...manifest, pending, sourceCount: sources.size, targetCount: targets.size };
 }
