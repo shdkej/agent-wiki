@@ -5,7 +5,7 @@ tags: [fundamental, mapped, development, engineering, collaboration]
 source_file: "https://github.com/shdkej/knowledge-lab/blob/80cc74cd020627f0d3f38b0914efea8d0d0834c2/source/shdkej-content/Meta/About_Development.md"
 source_name: About_Development
 created: 2026-04-14
-updated: 2026-06-08 13:17 UTC
+updated: 2026-12-23
 status: stable-developing
 language: ko
 ---
@@ -98,6 +98,18 @@ language: ko
 - **완성도 vs 지속적 개선**: 처음부터 완벽하게 만들기보다, 리팩토링과 반복 사이클을 통해 점점 낫게 만드는 쪽에 무게가 실린다.
 - **자동화 vs 사람의 역할**: 기계가 반복을 맡아야 하지만, 사람의 유연한 대처와 판단을 어디까지 남길지는 계속 고민한다.
 - **구현 속도 vs 재진입 가능성**: 빠르게 만드는 것은 중요하지만, 다시 시작할 수 없는 빠름은 오래 가지 않는다.
+
+### iOS 앱에서 빌드와 심사를 나눠 보는 기준
+
+앱 개발에서는 코드가 맞는데도 빌드 환경이나 심사 조건에서 막힌다. 아래는 2026년 12월까지 겪은 사례에서 다시 쓸 수 있는 부분만 추린 것이다. Apple의 심사 규칙은 바뀌므로 제출 전에 최신 지침을 확인한다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/openclaw-system/docs/runtime/IOS_APP_RELEASE_RULES.md))
+
+- 프로젝트 파일은 생성 결과가 아니라 생성 정의를 원본으로 관리한다. 회귀 검사와 스토어 업로드는 서로 다른 작업으로 나눈다.
+- 빌드 장비를 기다리다 난 시간 초과를 코드 결함으로 분류하지 않는다.
+- 저장된 열거형의 원래 값은 바꾸지 않는다. 화면에 보이는 이름만 언어별로 바꾼다.
+- 지원하는 언어마다 고정된 조건으로 화면을 검사한다. 빌드 환경의 기본 언어가 개발 기기와 다를 수 있다.
+- 첫 실행이나 핵심 입력 중에는 전면 광고를 띄우지 않는다. 인앱 구매에는 복원 버튼을 둔다.
+- 외부 AI로 내용을 보내기 전에 사용자 동의를 받고, 개인정보 선언 파일은 모든 실행 대상에 넣는다.
+- 앱 아이콘은 투명도가 없는 1024×1024 이미지로 준비하고, 스크린샷은 실제 사용 화면을 쓴다.
 
 ## 관련 문서와 다음 질문
 

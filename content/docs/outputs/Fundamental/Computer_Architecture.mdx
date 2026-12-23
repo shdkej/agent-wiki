@@ -167,6 +167,14 @@ tags: [fundamental]
 
 이는 [[Network]], [[Software]], [[Troubleshooting]] 쪽 운영 감각과도 이어질 수 있는 지점이다.
 
+### 캐시·트랜잭션·목록을 정하는 실무 기준
+
+캐시는 속도보다 잘못 공유됐을 때의 피해로 먼저 나눈다. 정적 파일은 CDN에 두고, 동적 응답은 `no-store`를 기본으로 한다. 짧게 캐시할 수 있는 것은 누구에게나 같은 공개 조회뿐이다. 인증 헤더나 쿠키가 있는 요청은 공용 캐시에 넣지 않는다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/shdkej-content/Fundamental/Computer_Science.md#L235-L249))
+
+두 곳 이상의 값이 함께 맞아야 하거나 중간에 실패하면 되돌려야 할 때 트랜잭션을 쓴다. 한 값만 바꾸는 작업까지 묶으면 잠금 시간만 길어질 수 있다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/shdkej-content/Fundamental/Computer_Science.md#L235-L249))
+
+목록에는 전체 개수와 필터가 필요하지만, 데이터가 많아지면 전체를 세는 일이 조회보다 느려진다. 최근 30일처럼 기본 기간을 두고 셀 범위를 제한한다. 정렬은 이미 있는 것의 순서를 바꾸고 필터는 볼 대상을 줄이므로, 사용자가 찾는 것이 분명할수록 필터를 먼저 제공한다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/shdkej-content/Fundamental/Computer_Science.md#L253-L289))
+
 ## 운영체제와 실행 제어
 
 ### 운영체제, 하드웨어와 프로그램 사이의 조정층

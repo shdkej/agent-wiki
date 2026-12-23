@@ -5,7 +5,7 @@ tags: [fundamental, mapped, architecture, design]
 source_file: "source/shdkej-content/Fundamental/Architecture.md"
 source_name: Architecture
 created: 2026-04-16
-updated: 2026-06-16 04:17 UTC
+updated: 2026-12-23
 status: stable-develop
 language: ko
 ---
@@ -388,3 +388,9 @@ Deploy ERP 노트에서 컨테이너 안 직접 수정이 `down/up` 뒤 사라�
 외부 링크 `source/external-links/ai-agents/2026-05-01-musinsa-techblog-growth-story.md`는 무신사 무진장 이벤트 시스템 사례를 통해 이 패턴을 잘 보여준다. 분당 수백만 조회와 주문 피크를 하나의 성능 문제로 보지 않고, CQRS/Redis로 조회를 격리하고, 쿠폰 계산을 사전 인덱싱으로 옮기고, AIOps와 feature flag를 탐지-제어 쌍으로 묶었다. 여기서 배울 점은 특정 기술명이 아니라, 성장 압력이 커질수록 먼저 책임 경계를 쪼개고 각 경계마다 실패 흡수 방식을 정해야 한다는 점이다.
 
 ### 관련 문서
+
+### 모놀리스에서 나눌 때를 정하는 기준
+
+모놀리스는 뒤처진 구조가 아니라 분산 시스템의 복잡도를 미루는 기본값이다. 팀이 작고 업무의 경계가 아직 흔들릴 때는 한 저장소와 한 배포가 변경 비용을 줄인다. 이 이름도 마이크로서비스가 등장한 뒤 비교를 위해 널리 쓰였다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/infinity/%EC%A0%9C%ED%92%88/2026-06-16-%EB%AA%A8%EB%86%80%EB%A6%AC%EC%8A%A4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%B3%B4%EC%99%84-%EB%A7%A5%EB%9D%BD.md))
+
+나누는 시점은 코드 줄 수로 정하지 않는다. 팀이 서로의 배포를 기다리고, 업무 경계가 안정됐고, 기능마다 배포 주기가 다르며, 배포와 관측을 자동으로 처리할 준비가 됐는지를 함께 본다. 앞의 세 조건이 있어도 운영 자동화가 없으면 서비스 수만큼 장애 지점이 늘어난다.

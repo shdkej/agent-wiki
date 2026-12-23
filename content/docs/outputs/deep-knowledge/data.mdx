@@ -5,7 +5,7 @@ tags: [fundamental, mapped, data, database, search, analytics]
 source_file: "https://github.com/shdkej/knowledge-lab/blob/80cc74cd020627f0d3f38b0914efea8d0d0834c2/source/shdkej-content/Deep%20Knowledge/Data.md"
 source_name: Data
 created: 2026-04-19
-updated: 2026-06-16
+updated: 2026-12-23
 status: stable-developing
 language: ko
 ---
@@ -258,6 +258,14 @@ ClickHouse, Athena, CDC, Kafka, Airflow 메모는 분석을 운영계 DB 위에 
 2026-06-16에 수집된 Amplitude의 AI product analytics 자료는 이 노드의 `검색 번역 -> 분석 복제 -> 단일 진실 원천` 축을 현재형으로 보강한다. 분석 에이전트가 SQL이나 차트를 빠르게 만들더라도, 이벤트명·속성·코호트·공식 대시보드·제외 규칙·데이터 품질 예외를 모르면 숫자를 맞게 읽었다고 보기 어렵다. 따라서 분석층은 원천 데이터를 복제하는 저장소만이 아니라, 사람이 이미 합의한 의미와 예외를 에이전트가 다시 참조할 수 있게 하는 semantic layer까지 포함해야 한다.
 
 이 연결은 Product나 Marketing의 지표 확장보다 Data의 책임 경계를 더 선명하게 한다. 좋은 데이터 운영은 `값을 어디에 저장했는가`에서 끝나지 않고, `그 값이 어떤 행동 정의를 따른 것인지`, `어떤 트래픽을 제외했는지`, `현재 데이터로는 답할 수 없는 질문을 불충분하다고 말할 수 있는지`까지 남긴다. 그래야 나중에 PostHog, BigQuery, ClickHouse, AI 에이전트 같은 읽기 도구가 바뀌어도 같은 기준으로 분석을 재시작할 수 있다.
+
+### 많은 데이터를 미리 줄여 두는 방법
+
+하루에 1억 건이 쌓이는 데이터를 해마다 비교해야 한다면 조회할 때마다 원본을 훑지 않는다. 지난 날짜는 하루 한 줄로 요약하고 오늘 데이터만 실시간 표에서 읽어 합친다. 지표 하나라면 1년 비교에 필요한 요약은 365줄이면 된다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/shdkej-content/Fundamental/Data.md#L27-L47))
+
+목록이 10만 건을 넘으면 페이지를 나눠도 느릴 수 있다. 조회 기간을 제한하고, 전체 개수를 생략하거나 이전·다음 이동만 제공한다. 여러 요청을 한꺼번에 보낼 때는 동시 실행 수를 묶는다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/shdkej-content/Fundamental/Data.md#L27-L47))
+
+ClickHouse 같은 분석 저장소에 옮기는 길은 필요한 속도에 따라 나뉜다. 실시간에 가까워야 하면 변경 기록을 메시지 큐로 흘려 넣고, 하루 단위로 충분하면 정기 작업이 더 단순하다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/shdkej-content/Fundamental/Data.md#L214-L225))
 
 ## 관련 문서와 열린 질문
 
