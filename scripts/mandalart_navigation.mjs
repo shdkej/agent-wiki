@@ -52,7 +52,7 @@ function pendingMappings(root, candidates) {
   return candidates.filter(name => {
     const file = name + '.md';
     const row = records.get('source/shdkej-content/' + file);
-    if (!pending.has(file) || !row || !['queued', 'reviewed', 'rejected'].includes(row.status)) return false;
+    if (!pending.has(file) || !row || !['queued', 'published', 'integrated', 'rejected'].includes(row.status)) return false;
     const bytes = fs.readFileSync(path.join(root, file));
     const oid = createHash('sha1').update('blob ' + bytes.length + '\0').update(bytes).digest('hex');
     return oid === row.source_oid;

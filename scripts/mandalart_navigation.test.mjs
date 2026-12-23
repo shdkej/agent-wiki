@@ -163,6 +163,10 @@ test('only a receipted pending source with the exact ingest blob can wait for ma
   const ledger = r => f.write('kl/ingest/manifest.jsonl', JSON.stringify(r) + '\n');
   ledger(row);
   assert.deepEqual(verify(f).pending, ['Fundamental/New']);
+  for (const status of ['published', 'integrated', 'rejected']) {
+    ledger({ ...row, status });
+    assert.deepEqual(verify(f).pending, ['Fundamental/New'], status);
+  }
   ledger({ ...row, status: 'selected' });
   assert.throws(() => verify(f), /source inventory/);
   ledger(row);
