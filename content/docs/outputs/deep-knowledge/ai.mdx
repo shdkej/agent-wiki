@@ -26,20 +26,6 @@ tags: [deep-knowledge]
 
 이 네 층을 같이 잡아야 원문의 넓은 범위가 잡담으로 흐르지 않고, 왜 `LLM 세팅 메모`와 `트랜스포머`, `서비스 체크리스트`가 한 파일 안에 함께 있는지도 자연스럽게 읽힌다.
 
-### 원문 발췌 구조
-원문은 깔끔한 교재 순서보다, 실제로 저자가 AI를 배우고 굴리며 부딪힌 층위를 넓게 펼쳐 놓은 형태에 가깝다. 특히 아래 순서를 보존해야 이 노드가 `AI 일반론`으로 평탄화되지 않는다.
-
-1. `AI > ML > DL`과 `Programming vs ML` 비교로 시작하는 개념 지도
-2. 추천 시스템, 생성형 AI, 에이전트, ReAct, MCP, 메모리 같은 LLM 이후의 작업 구조 변화
-3. 실제 에이전트 세팅 메모와 Slack MCP, 사용량 확인, 완료 확인 자동화 같은 현장 운영 질문
-4. `체화해야 할 것`과 `AI에게 맡길 것`을 가르는 사용 원칙
-5. 문서 길이, 파일 수, memory.md, claude.md, skill description 같은 외부 기억 설계 기준
-6. PRD, API 문서, 요구사항 ID, 테스트 연계, hooks, slash commands, skills 같은 AI 친화적 개발 문법
-7. 프롬프트 노하우, 모델 선택, 이미지 프롬프트, 적극성/깊이/길이 조절법
-8. 컨텍스트 길이, RAG, 벡터 스토어, 청킹, 파인튜닝, 학습 데이터 준비에 대한 현실적 고민
-9. AI 서비스 운영 체크리스트: 재시도, 가드레일, 비동기, 로그, 네트워크, UX, 복구 가능성
-10. ML, 트랜스포머, MLOps, 데이터 분석 메모로 내려가는 기초 학습층
-
 ## AI 개념 지도와 생성 모델
 
 ### 개념 지도, AI > ML > DL > LLM
@@ -321,17 +307,6 @@ Steve Yegge의 2026년 4월 인터뷰는 에이전트가 늘수록 코드 작성
 
 특히 `스포티파이는 단순 패턴이 아닌 인과관계를 찾는다`, `attention은 문맥에 맞게 단어 방향을 조금씩 이동시킨다`, `training / serving을 분리한다` 같은 메모는 개념 백과사전을 만들려는 의도보다, 지금 쓰는 AI 시스템을 너무 마법처럼 보지 않기 위한 바닥 지식으로 보존되어 있다.
 
-#### 남겨둘 기초 축
-- 지도학습, 비지도학습, 강화학습
-- 회귀와 분류
-- 데이터 클리닝, 정규화, 데이터 분리, 교차검증
-- attention, embedding, parameter, temperature, back propagation
-- training / serving 분리
-- TensorFlow Serving, `.h5`, `pb`, weight, optimizer
-- 데이터 분석, 시각화, 통계 검정
-
-중요한 점은 이 기초 메모가 독립된 ML 교재를 만들려는 시도라기보다, **나중에 다시 연결할 실무 발판**이라는 점이다.
-
 ### AI Stack 메모를 이 노드 안에서 읽는 법
 원문 말미의 `AI Stack` 메모는 짧지만 중요하다. 반도체 → 클라우드 → foundation model → application으로 이어지는 층을 따로 적어 둔 것은, AI를 단일 모델 경쟁으로 보지 않고 여러 공급층이 겹친 산업 구조로 본다는 뜻이다.
 
@@ -419,20 +394,6 @@ AI 노트는 모델 지식 나열보다 **사람이 이미 하려던 일을 실�
 
 - 관련 원본: `source/shdkej-content/Deep Knowledge/AI.md`
 - 연결: [[../deep-knowledge/ai|AI와 인간-에이전트 핏]]
-
-#### 여행은 풍경 소비가 아니라 생활방식의 원인을 읽는 일이다
-
-여행 노트는 도시를 제품처럼 보는 관점에 더해, 지리 → 경제·건축 → 생활방식 → 개인 적용의 연결을 강조한다. 현장에서는 현재를 느끼되, 준비 단계에서는 역사·지리·음식·건축·문학을 얕게라도 겹쳐 본다.
-
-- 관련 원본: `source/shdkej-content/Idea/Travel.md`
-- 연결: [[../Idea/Travel|여행 맥락의 현재성]]
-
-#### 브랜딩은 비주얼 선행이 아니라 고객 문화와 반복 검증의 결합이다
-
-새 브랜딩 원본은 타겟 문화와 고객의 꿈·욕망을 먼저 이해하고, 큰 루프를 작게 빠르게 반복하는 접근을 제시한다. 제품·마케팅·에이전트 운영의 판단도 이 순서에서 분리하지 않는다.
-
-- 관련 원본: [이전 BRANDING 원문](https://github.com/shdkej/knowledge-lab/blob/80cc74cd020627f0d3f38b0914efea8d0d0834c2/source/shdkej-content/Meta/BRANDING.md)
-- 연결: [[../Integration/Marketing|Marketing]], [[../deep-knowledge/product|Product]], [[../Integration/Exploration|경계가 있는 반복 개선 루프]]
 
 ### 탐색에 미치는 영향
 
