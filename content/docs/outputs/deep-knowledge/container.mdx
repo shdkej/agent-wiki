@@ -202,6 +202,19 @@ tags: [fundamental]
 - 관리형 서비스가 덜어 준 책임과 새로 만든 제약을 구분했는가?
 - 새 도구를 붙였을 때 장애 진입점이 더 명확해졌는가, 더 길어졌는가?
 
+### 채용 글에서 거꾸로 읽는 운영 능력
+
+채용 글은 도구 목록보다 팀이 풀고 있는 문제를 볼 때 쓸모가 있다. 데브시스터즈의 2024년 2분기 글과 버즈빌의 마감된 DevOps 공고는 여러 팀이 스스로 배포하도록 플랫폼을 만들고 표준으로 묶는 능력을 함께 보여 준다. (데브시스터즈: [검토 원문](https://github.com/shdkej/knowledge-lab/blob/ee7310b5810f85862e170b6eccdd8daac6919cb7/source/external-links/notion-social-media-content/items/2026-02-19-devsisters.notion.site-Devsisters-SRE-DevOps-Engineer.md) · 버즈빌: [검토 원문](https://github.com/shdkej/knowledge-lab/blob/ee7310b5810f85862e170b6eccdd8daac6919cb7/source/external-links/notion-social-media-content/items/2026-02-19-wanted.co.kr-%EB%B2%84%EC%A6%88%EB%B9%8C-buzzvil-DevOps-%EC%97%94%EC%A7%80%EB%8B%88%EC%96%B4-3%EB%85%84-%EC%9D%B4%EC%83%81-%EC%B1%84%EC%9A%A9-%EA%B3%B5%EA%B3%A0-%EC%9B%90%ED%8B%B0%EB%93%9C.md))
+
+| 능력 | 두 글에 나온 문제 | 내 기술 목록에 물을 것 |
+| --- | --- | --- |
+| 배포 플랫폼 | 데브시스터즈는 비슷하지만 다른 Spinnaker 파이프라인을 코드로 관리하기 어렵고, ArgoCD로는 게임 운영의 서로 다른 구성을 담기 힘들어 도구를 직접 만들었다 | 도구를 써 본 것을 넘어, 맞지 않는 지점을 설명하고 해결했는가 |
+| 표준화 | 데브시스터즈는 클러스터를 표준 모듈과 버전으로 관리하고, 버즈빌은 Helm 차트를 표준화했다 | 여러 서비스나 클러스터의 차이를 어떻게 줄였는가 |
+| 운영과 이전 | 버즈빌은 kOps에서 EKS로 옮기고 Istio와 CoreDNS의 상태를 볼 수 있게 했다 | 운영 중 바꾼 것, 장애를 좁힌 과정, 되돌릴 방법을 말할 수 있는가 |
+| 개발팀 지원 | 버즈빌은 인프라를 쓰는 엔지니어를 고객으로 본다 | 다른 팀이 혼자 배포할 수 있게 만든 경험이 있는가 |
+
+기술 이름마다 해결한 문제와 결과를 붙이면 경험이 있는 곳과 빈 곳이 드러난다. 회사가 쓴 채용 글 두 편이므로 시장 전체의 요구로 일반화하지 않으며, 회사가 밝힌 성과도 검증하지 않았다.
+
 ## 상태·배포·복구 조건
 
 ### 상태 소유권과 저장소를 함께 보기
