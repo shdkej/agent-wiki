@@ -47,6 +47,8 @@ test('renamed and merged sources reuse existing URLs; uncompiled sources create 
   assert.match(hub, /Fundamental\/Data_Structure/);
   assert.match(hub, /deep-knowledge\/data/);
   assert.equal(fs.existsSync(path.join(f.repoRoot, 'content/docs/outputs/deep-knowledge/Relationship.mdx')), false);
+  const deepHub = fs.readFileSync(path.join(f.repoRoot, 'content/docs/outputs/axes/deep-knowledge.mdx'), 'utf8');
+  assert.doesNotMatch(deepHub, /Relationship|미컴파일/);
 });
 
 test('missing raw source blocks verification even when the old Wiki page survives', (t) => {

@@ -120,7 +120,7 @@ function mapDocument(data) {
     '---', 'title: "원본 주제 지도"', '---', '',
     '문서체계 2.0의 현재 원본 주제와 연결된 위키 노트입니다. 원본에서 합쳐지거나 이동한 주제도 기존 위키 주소로 읽을 수 있습니다.', '',
     '- 원본: `source/README.md`', '',
-    `현재 원본: **${data.axes.length}개 축 · ${data.sourceCount}개 노트**. 연결된 기존 위키는 ${data.targetCount}개이며, 미컴파일 원본은 별도로 표시합니다.`, '',
+    `현재 원본: **${data.axes.length}개 축 · ${data.sourceCount}개 노트**. 연결된 기존 위키는 ${data.targetCount}개입니다.`, '',
     ...data.axes.flatMap((axis) => [
       `## [[axes/${axis.hub}|${axis.label}]]`, '',
       `원본 ${axis.nodes.length}개. [[axes/${axis.hub}|${axis.label} 주제 열기]]`, '',
@@ -131,12 +131,13 @@ function mapDocument(data) {
 }
 
 function hubDocument(axis) {
+  const mapped = axis.nodes.filter((node) => node.targets.length);
   const lines = ['---', `title: "${axis.label} 원본 주제"`, '---', '',
-    `문서체계 2.0의 ${axis.nodes.length}개 원본 노트와 기존 위키의 연결입니다.`, '',
+    `문서체계 2.0의 ${mapped.length}개 원본 노트와 기존 위키의 연결입니다.`, '',
     '[[../source-category-map|원본 주제 지도로 돌아가기]]', ''];
-  for (const node of axis.nodes) {
+  for (const node of mapped) {
     const links = node.targets.map((target) => `[[../${target}|${target.split('/').at(-1)}]]`);
-    lines.push(`- **${node.source}** — ${links.length ? links.join(' · ') : '미컴파일: 검토 후 기존 페이지 안에서 반영'}`);
+    lines.push(`- **${node.source}** — ${links.join(' · ')}`);
   }
   return `${lines.join('\n')}\n`;
 }
