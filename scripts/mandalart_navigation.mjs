@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -212,6 +213,75 @@ function verifyCategories(data) {
   if (errors.length) throw new Error(`Note category verification failed:\n${errors.join('\n')}`);
 }
 
+// The KL commit just before `file` was removed, so existing citations keep the text they were written from.
+function revisionBeforeRemoval(kl, file) {
+  const git = (...args) => execFileSync('git', ['-C', kl, ...args], { encoding: 'utf8' }).trim();
+  const removed = git('log', '-1', '--format=%H', '--diff-filter=D', 'HEAD', '--', file);
+  if (!removed) throw new Error(`No removal commit for ${file}`);
+  return git('rev-parse', '--verify', `${removed}^`);
+}
+
+function mdxFiles(dir) {
+  return fs.readdirSync(dir, { recursive: true }).map(String)
+    .filter((name) => name.endsWith('.mdx')).map((name) => path.join(dir, name));
+}
+
+// Follow notes that changed folder but kept their file name. Wiki URLs stay as they are.
+// Anything ambiguous is left alone, so verify still reports it.
+export function move(options = {}) {
+  const loc = locations(options);
+  if (!loc.sourceRoot || !fs.existsSync(loc.sourceRoot)) throw new Error('Cannot move without source inventory');
+  const revisionOf = options.revisionOf
+    ?? ((file) => revisionBeforeRemoval(path.resolve(loc.sourceRoot, '../..'), file));
+  const manifest = JSON.parse(fs.readFileSync(loc.manifestPath, 'utf8'));
+  const axes = new Map(manifest.axes.map((axis) => [axis.sourceDir, axis]));
+  const mapped = manifest.axes.flatMap((axis) => axis.nodes.map((node) => `${axis.sourceDir}/${node.source}`));
+  const actual = coreFiles(loc.sourceRoot, '.md');
+  const base = (name) => name.split('/').pop();
+  const missing = mapped.filter((name) => !actual.includes(name));
+  const extra = actual.filter((name) => !mapped.includes(name));
+  const moves = [];
+  for (const from of missing) {
+    const to = extra.filter((name) => base(name) === base(from));
+    const rivals = missing.filter((name) => base(name) === base(from));
+    const oldAxis = axes.get(from.split('/')[0]);
+    const newAxis = to.length === 1 ? axes.get(to[0].split('/')[0]) : undefined;
+    if (rivals.length !== 1 || !newAxis || oldAxis.nodes.length === 1) continue;
+    const node = oldAxis.nodes.find((entry) => entry.source === base(from));
+    oldAxis.nodes.splice(oldAxis.nodes.indexOf(node), 1);
+    const next = newAxis.nodes.findIndex((entry) => entry.source > node.source);
+    newAxis.nodes.splice(next < 0 ? newAxis.nodes.length : next, 0, node);
+    moves.push({ from, to: to[0], node, oldAxis, newAxis });
+  }
+  if (!moves.length) return [];
+  const edits = new Map();
+  const edit = (file, change) => edits.set(file, change(edits.get(file) ?? fs.readFileSync(file, 'utf8')));
+  for (const { from, node, oldAxis, newAxis } of moves) {
+    const file = `source/shdkej-content/${from}.md`;
+    const url = `https://github.com/shdkej/knowledge-lab/blob/${revisionOf(file)}/${encodeURI(file)}`;
+    for (const page of mdxFiles(loc.docsRoot)) {
+      edit(page, (text) => text.split('\n').map((line) => {
+        const field = /^(\s*source_file:|- 원본:)\s*["'`]?(?:\[\[)?(source\/[^\]"'`|]+)(?:\]\])?["'`]?\s*$/.exec(line);
+        if (!field || field[2] !== file) return line;
+        return field[1] === '- 원본:' ? `- 원본: [이동 전 원문](${url})` : `${field[1]} "${url}"`;
+      }).join('\n'));
+    }
+    for (const target of node.targets) {
+      edit(path.join(loc.mappedRoot, `${target}.mdx`), (text) => text
+        .replace(/^- 원본 분류:.*$/m, () => `- 원본 분류: \`${newAxis.label} / ${node.source}\``)
+        .replace(/^tags:\s*\[([^\]]*)\]/m, (_, list) => {
+          const tags = list.split(',').map((tag) => tag.trim()).filter(Boolean)
+            .map((tag) => (tag.replace(/^["']|["']$/g, '') === oldAxis.hub ? newAxis.hub : tag));
+          return `tags: [${[...new Set(tags)].join(', ')}]`;
+        }));
+    }
+  }
+  for (const [file, text] of edits) fs.writeFileSync(file, text);
+  fs.writeFileSync(loc.manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  generate(options);
+  return moves.map(({ from, to }) => `${from} -> ${to}`);
+}
+
 export function generate(options = {}) {
   const data = inventory(options);
   if (!data.sourceRoot || !fs.existsSync(data.sourceRoot)) throw new Error('Cannot generate without source inventory');
@@ -236,8 +306,12 @@ export function verify(options = {}) {
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     const command = process.argv[2];
+    if (command === 'move') {
+      for (const line of move()) console.log(`moved ${line}`);
+      process.exit(0);
+    }
     const data = command === 'generate' ? generate() : command === 'verify' ? verify() : null;
-    if (!data) throw new Error('Usage: node scripts/mandalart_navigation.mjs <generate|verify>');
+    if (!data) throw new Error('Usage: node scripts/mandalart_navigation.mjs <generate|verify|move>');
     const sourceStatus = data.sourceRoot && fs.existsSync(data.sourceRoot) ? 'raw sources verified' : 'standalone: raw sources unavailable';
     console.log(`Note 2.0 navigation ${command} passed: ${data.axes.length} axes, ${data.sourceCount} source nodes, ${data.targetCount} existing pages, ${data.pending.length} pending mappings; ${sourceStatus}.`);
   } catch (error) {

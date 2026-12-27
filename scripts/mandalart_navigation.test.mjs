@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { generate, verify } from './mandalart_navigation.mjs';
+import { generate, move, verify } from './mandalart_navigation.mjs';
 
 function fixture(t) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'note-map-'));
@@ -174,4 +174,41 @@ test('only a receipted pending source with the exact ingest blob can wait for ma
   ledger(row);
   f.write('kl/source/shdkej-content/' + note, 'changed');
   assert.throws(() => verify(f), /source inventory/);
+});
+
+test('move follows a note to its new folder, keeps the URL and pins the old source', (t) => {
+  const f = fixture(t);
+  f.manifest.axes[0].nodes.push({ source: 'Other', targets: [] });
+  f.save();
+  f.write('source/Fundamental/Other.md');
+  const page = 'wiki/content/docs/outputs/deep-knowledge/data.mdx';
+  f.write(page, '---\ntags: [fundamental, data]\nsource_file: "[[source/shdkej-content/Fundamental/Data.md]]"\n---\n- 원본: `source/shdkej-content/Fundamental/Data.md`\n- 원본 분류: `Fundamental / Data`\n\n본문 `source/shdkej-content/Fundamental/Data.md`는 그대로다.\n');
+  generate(f);
+  assert.deepEqual(move({ ...f, revisionOf: () => 'a'.repeat(40) }), []);
+  fs.renameSync(path.join(f.sourceRoot, 'Fundamental/Data.md'), path.join(f.sourceRoot, 'Deep Knowledge/Data.md'));
+  assert.deepEqual(move({ ...f, revisionOf: () => 'a'.repeat(40) }), ['Fundamental/Data -> Deep Knowledge/Data']);
+  verify(f);
+  const url = `https://github.com/shdkej/knowledge-lab/blob/${'a'.repeat(40)}/source/shdkej-content/Fundamental/Data.md`;
+  const text = fs.readFileSync(path.join(f.repoRoot, 'content/docs/outputs/deep-knowledge/data.mdx'), 'utf8');
+  assert.ok(text.includes('tags: [deep-knowledge, data]'));
+  assert.ok(text.includes(`source_file: "${url}"`));
+  assert.ok(text.includes(`- 원본: [이동 전 원문](${url})`));
+  assert.ok(text.includes('본문 `source/shdkej-content/Fundamental/Data.md`는 그대로다.'));
+});
+
+test('move leaves a deletion and an ambiguous destination for a person', (t) => {
+  const f = fixture(t);
+  f.manifest.axes[0].nodes.push({ source: 'Other', targets: [] });
+  f.manifest.axes.push({ label: 'Idea', sourceDir: 'Idea', hub: 'idea', nodes: [{ source: 'Note', targets: [] }] });
+  f.save();
+  f.write('source/Fundamental/Other.md');
+  f.write('source/Idea/Note.md');
+  generate(f);
+  const options = { ...f, revisionOf: () => 'a'.repeat(40) };
+  fs.unlinkSync(path.join(f.sourceRoot, 'Fundamental/Data.md'));
+  assert.deepEqual(move(options), []);
+  f.write('source/Deep Knowledge/Data.md');
+  f.write('source/Idea/Data.md');
+  assert.deepEqual(move(options), []);
+  assert.throws(() => verify(f), /source inventory mismatch/);
 });

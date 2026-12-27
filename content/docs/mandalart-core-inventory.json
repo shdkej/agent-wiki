@@ -146,6 +146,12 @@
           ]
         },
         {
+          "source": "History",
+          "targets": [
+            "Idea/History"
+          ]
+        },
+        {
           "source": "Investment",
           "targets": [
             "Health/Investment"
@@ -225,12 +231,6 @@
       "sourceDir": "Health",
       "hub": "health",
       "nodes": [
-        {
-          "source": "Curiosity",
-          "targets": [
-            "Health/Curiosity"
-          ]
-        },
         {
           "source": "Decision",
           "targets": [
@@ -336,9 +336,9 @@
           ]
         },
         {
-          "source": "History",
+          "source": "Curiosity",
           "targets": [
-            "Idea/History"
+            "Health/Curiosity"
           ]
         },
         {
