@@ -129,6 +129,14 @@ WAS 문제를 다중화로 해결하려면 다른 WAS를 찾아야 하고 로그
 
 알림은 실패 한 번마다 보내기보다 연속 실패가 기준을 넘거나 마지막 성공이 오래됐을 때 보낸다. 혼자 운영한다면 관측, 중복 방지, 수동 개입 세 가지부터 갖춘다. 자동화를 더 똑똑하게 만드는 일은 그다음이다.
 
+### 완료 표시와 실제 결과를 따로 확인한다
+
+작업 상태나 문서에 적힌 내용은 실제 결과와 어긋날 수 있다. 세 번의 작업에서 확인 지점이 각각 달랐다.
+
+- 예약 작업의 기준은 문서보다 실제 등록 목록이다. 등록처가 두 곳이면 둘 다 대조한다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/cf923a6a0c805bac254f3a41f0a24a4bd118f5ac/source/infinity/2026-12-24-SAM-119-%EC%A7%80%EB%8B%88-PC-%EC%8A%A4%EC%BC%80%EC%A4%84%EB%9F%AC-%EB%AC%B8%EC%84%9C-%ED%81%AC%EB%A1%A0-%EA%B5%AC%EC%84%B1-%EB%B0%98%EC%98%81.md))
+- 결정이 필요한 작업이 완료 상태여도 결정 기록이 없으면 제안안을 채택한 것으로 보지 않는다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/cf923a6a0c805bac254f3a41f0a24a4bd118f5ac/source/infinity/2026-12-26-SAM-99-%EC%9B%90%EC%94%BD-%EB%B0%9C%ED%96%89-%ED%9A%8C%EA%B3%A0-%EC%B2%B4%ED%81%AC-%EA%B8%B0%EC%A4%80.md))
+- 메일처럼 밖으로 보내는 자동 작업이 실패를 알리면, 다시 실행하기 전에 발송함과 작업 원장을 먼저 확인한다. 실행기의 실패 표시가 전달 실패를 뜻하지 않을 수 있다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/cf923a6a0c805bac254f3a41f0a24a4bd118f5ac/source/infinity/2026-12-26-SAM-116-%EB%B8%8C%EB%A6%AC%ED%95%91-%EB%B0%9C%EC%86%A1-%EC%84%B1%EA%B3%B5-%EC%8B%A4%ED%8C%A8-%EC%95%8C%EB%A6%BC.md))
+
 ## 관련 문서와 유지 기준
 
 ### 인접 노드와의 연결
