@@ -322,6 +322,12 @@ language: ko
 
 에이전트에게 일을 맡길 때는 초안을 만드는 일과 결정하는 일을 나눈다. 허용하는 출력은 선택지, 숫자의 범위, 정해진 스키마처럼 좁힌다. 틀렸을 때 치르는 비용도 함께 적는다. 비용이 크거나 되돌리기 어려울수록 사람이 결정하는 몫을 늘린다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/776a83fb2d8e8bbf2f71515ed5ba00d359b5651e/source/openclaw-system/data/daily-reviews/2026-12-11-review.md#L41-L44))
 
+### 자동 판단은 아무것도 하지 않는 선택과 비교한다
+
+낡은 해설을 AI가 골라 자동으로 지우는 계획은 표본 24건을 사람이 직접 판정한 뒤 접었다. AI 판단은 16건이 맞았는데, 전부 남기기로 해도 똑같이 16건이 맞았다. 기준선보다 낫지 않으면 자동화는 후보 제안까지만 두고 지울지는 사람이 정한다. 한 번의 작은 표본에서 얻은 결과다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/921c3111dd6f2ac04409f7acc4d39299f91f9594/source/infinity/2026-12-24-SAM-111-%EC%9C%84%ED%82%A4-%EC%A3%BC%EA%B0%84-%EB%B9%BC%EA%B8%B0-%ED%81%AC%EB%A1%A0.md#L16-L30))
+
+중복을 지우는 결정은 남길 원본까지 지정해야 끝난다. 겹친 목차 두 개를 모두 지워 하나를 되살린 일이 있었다. 지울 글과 남길 글을 나란히 보여 주고, 둘 중에서는 설명이 더 있는 쪽을 남기며, 삭제는 다른 수정과 섞지 않고 별도 커밋으로 한다. ([검토 원문](https://github.com/shdkej/knowledge-lab/blob/921c3111dd6f2ac04409f7acc4d39299f91f9594/source/infinity/2026-12-24-SAM-118-%EC%9C%84%ED%82%A4-1%EC%B0%A8-%EC%82%AD%EC%A0%9C-17%EA%B1%B4-%EC%8A%B9%EC%9D%B8.md#L20-L25))
+
 ## 실행을 위키 지식으로 승격하는 기준 [#통합된-판단-실행-원장에서-지식으로-승격하기]
 
 Infinity Archive와 Knowledge Lab은 같은 내용을 복제하는 두 원장이 아니다. Infinity는 무엇을 실행했고 어떤 결과·커밋·리포트가 나왔는지 보존하는 실행 원장이고, Knowledge Lab은 그 결과에서 다시 쓸 수 있는 원칙·발견·판단 기준·실패 교훈을 정제하는 기억 레이어다.
